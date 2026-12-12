@@ -1,0 +1,14 @@
+# Linux BEFORE onboarding -- osarch-ubuntu, 12.12.2026 23:23 host time
+# $ { echo "== getent passwd (uid >= 1000)"; getent passwd | awk -F: "\$3>=1000"; echo "== getent group (staff, dept-*, sudo, adm)"; getent group | grep -E "^(staff|dept-[a-z0-9-]+|sudo|adm):"; echo "== ls -ld /home/* /srv/dept /srv/dept/*"; ls -ld /home/* /srv/dept /srv/dept/* 2>&1; }
+
+== getent passwd (uid >= 1000)
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+nonydemka:x:1000:1000:nonydemka:/home/nonydemka:/bin/bash
+== getent group (staff, dept-*, sudo, adm)
+adm:x:4:syslog,nonydemka
+sudo:x:27:nonydemka
+staff:x:50:
+== ls -ld /home/* /srv/dept /srv/dept/*
+ls: cannot access '/srv/dept': No such file or directory
+ls: cannot access '/srv/dept/*': No such file or directory
+drwxr-x--- 5 nonydemka nonydemka 4096 Dec 12 18:23 /home/nonydemka

@@ -1,0 +1,25 @@
+# Windows BEFORE onboarding -- osarch-win11, Windows PowerShell 5.1 over ssh, 12.12.2026 23:38 host time
+# PS> powershell -ExecutionPolicy Bypass -File snap12.ps1   (Get-LocalUser; every group with members via Get-LocalGroupMember; icacls under C:\Home and C:\Dept)
+
+== Get-LocalUser
+
+Name               Enabled FullName Description                                                                                    
+----               ------- -------- -----------                                                                                    
+Administrator        False          Built-in account for administering the computer/domain                                         
+DefaultAccount       False          A user account managed by the system.                                                          
+Guest                False          Built-in account for guest access to the computer/domain                                       
+nonydemka             True                                                                                                         
+WDAGUtilityAccount   False          A user account managed and used by the system for Windows Defender Application Guard scenarios.
+
+
+
+== local groups that have members (Get-LocalGroup | Get-LocalGroupMember)
+Administrators                       DESKTOP-3CKTF0G\Administrator, DESKTOP-3CKTF0G\nonydemka
+Guests                               DESKTOP-3CKTF0G\Guest
+IIS_IUSRS                            NT AUTHORITY\IUSR
+System Managed Accounts Group        DESKTOP-3CKTF0G\DefaultAccount
+Users                                NT AUTHORITY\Authenticated Users, NT AUTHORITY\INTERACTIVE
+
+== icacls C:\Home, C:\Dept and what is under them
+C:\Home does not exist
+C:\Dept does not exist

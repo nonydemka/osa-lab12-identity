@@ -1,0 +1,24 @@
+# Lab 12 -- running onboarding a second time for the same person
+
+## Linux -- second run with the same input, must refuse and change nothing (osarch-ubuntu, 12.12.2026 23:23 host time)
+
+$ sudo ./onboard.sh a.nurlanova "Aigerim Nurlanova" finance; echo "exit $?"
+onboard.sh: user 'a.nurlanova' already exists (uid=1001(a.nurlanova) gid=1002(a.nurlanova) groups=1002(a.nurlanova),50(staff),1001(dept-finance)). Nothing was changed. To re-onboard, offboard the account first.
+exit 1
+
+$ diff <(state before the second run) <(state after it) && echo "no change"
+no change
+
+# a leftover home directory without its user is refused too:
+$ sudo mkdir /home/b.leftover && sudo ./onboard.sh b.leftover "B Leftover" finance; echo "exit $?"; sudo rmdir /home/b.leftover
+onboard.sh: /home/b.leftover already exists but no such user does -- leftover from an old account? Nothing was changed; inspect and remove it first.
+exit 1
+
+## Windows -- second run with the same input, osarch-win11, 12.12.2026 23:39 host time
+
+PS> .\onboard.ps1 -UserName a.nurlanova -FullName "Aigerim Nurlanova" -Department finance -Password $sec; $LASTEXITCODE
+onboard.ps1: user 'a.nurlanova' already exists (enabled: True; groups: Dept-finance, Users). Nothing was changed. To re-onboard, offboard the account first.
+exit 1
+
+PS> Compare-Object (state before the second run) (state after it)
+(no differences -- nothing was changed)

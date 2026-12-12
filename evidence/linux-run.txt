@@ -1,0 +1,35 @@
+# The run, osarch-ubuntu
+
+$ sudo ./onboard.sh a.nurlanova "Aigerim Nurlanova" finance
+Onboarding a.nurlanova (Aigerim Nurlanova) into finance ...
+created group dept-finance
+created /srv/dept/finance
+Done. Next step for the helpdesk: sudo passwd a.nurlanova  (temporary password, forced change at first login)
+uid=1001(a.nurlanova) gid=1002(a.nurlanova) groups=1002(a.nurlanova),50(staff),1001(dept-finance)
+Last password change					: password must be changed
+Password expires					: password must be changed
+Password inactive					: password must be changed
+Account expires						: never
+Minimum number of days between password change		: 1
+Maximum number of days between password change		: 90
+Number of days of warning before password expires	: 7
+exit 0
+
+$ tmp=$(openssl rand -base64 12); echo "a.nurlanova:$tmp" | sudo chpasswd   # temporary password, handed over out of band, not recorded here
+password set
+Last password change					: password must be changed
+Password expires					: password must be changed
+Password inactive					: password must be changed
+Account expires						: never
+Minimum number of days between password change		: 1
+Maximum number of days between password change		: 90
+Number of days of warning before password expires	: 7
+
+# Why chage --lastday 0 is run again after chpasswd -- checked on a throwaway user z.chktest (deleted right after):
+$ sudo useradd -M z.chktest && sudo chage --lastday 0 z.chktest && sudo chage -l z.chktest | head -2
+Last password change					: password must be changed
+Password expires					: password must be changed
+$ echo "z.chktest:<random>" | sudo chpasswd && sudo chage -l z.chktest | head -2
+Last password change					: Dec 12, 2026
+Password expires					: never
+$ sudo userdel z.chktest

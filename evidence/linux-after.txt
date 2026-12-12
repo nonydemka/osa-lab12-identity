@@ -1,0 +1,42 @@
+# Linux AFTER onboarding -- osarch-ubuntu, 12.12.2026 23:23 host time
+# $ { echo "== getent passwd (uid >= 1000)"; getent passwd | awk -F: "\$3>=1000"; echo "== getent group (staff, dept-*, sudo, adm)"; getent group | grep -E "^(staff|dept-[a-z0-9-]+|sudo|adm):"; echo "== ls -ld /home/* /srv/dept /srv/dept/*"; ls -ld /home/* /srv/dept /srv/dept/* 2>&1; }
+
+== getent passwd (uid >= 1000)
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+nonydemka:x:1000:1000:nonydemka:/home/nonydemka:/bin/bash
+a.nurlanova:x:1001:1002:Aigerim Nurlanova:/home/a.nurlanova:/bin/bash
+== getent group (staff, dept-*, sudo, adm)
+adm:x:4:syslog,nonydemka
+sudo:x:27:nonydemka
+staff:x:50:a.nurlanova
+dept-finance:x:1001:a.nurlanova
+== ls -ld /home/* /srv/dept /srv/dept/*
+drwxr-x--- 2 a.nurlanova a.nurlanova  4096 Dec 12 18:24 /home/a.nurlanova
+drwxr-x--- 5 nonydemka   nonydemka    4096 Dec 12 18:23 /home/nonydemka
+drwxr-xr-x 3 root        root         4096 Dec 12 18:24 /srv/dept
+drwxrws--- 2 root        dept-finance 4096 Dec 12 18:24 /srv/dept/finance
+
+$ id a.nurlanova; sudo -l -U a.nurlanova
+uid=1001(a.nurlanova) gid=1002(a.nurlanova) groups=1002(a.nurlanova),50(staff),1001(dept-finance)
+User a.nurlanova is not allowed to run sudo on osarch-ubuntu.
+
+$ sudo passwd -S a.nurlanova
+a.nurlanova P 1970-01-01 1 90 7 -1
+
+$ diff <(before) <(after)
+3a4
+> a.nurlanova:x:1001:1002:Aigerim Nurlanova:/home/a.nurlanova:/bin/bash
+7c8,9
+< staff:x:50:
+---
+> staff:x:50:a.nurlanova
+> dept-finance:x:1001:a.nurlanova
+9,11c11,14
+< ls: cannot access '/srv/dept': No such file or directory
+< ls: cannot access '/srv/dept/*': No such file or directory
+< drwxr-x--- 5 nonydemka nonydemka 4096 Dec 12 18:23 /home/nonydemka
+---
+> drwxr-x--- 2 a.nurlanova a.nurlanova  4096 Dec 12 18:24 /home/a.nurlanova
+> drwxr-x--- 5 nonydemka   nonydemka    4096 Dec 12 18:23 /home/nonydemka
+> drwxr-xr-x 3 root        root         4096 Dec 12 18:24 /srv/dept
+> drwxrws--- 2 root        dept-finance 4096 Dec 12 18:24 /srv/dept/finance

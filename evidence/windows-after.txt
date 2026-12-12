@@ -1,0 +1,79 @@
+# Windows AFTER onboarding -- osarch-win11, 12.12.2026 23:39 host time, same snap12.ps1 as windows-before.txt
+
+== Get-LocalUser
+
+Name               Enabled FullName          Description                                                                                    
+----               ------- --------          -----------                                                                                    
+a.nurlanova           True Aigerim Nurlanova finance staff                                                                                  
+Administrator        False                   Built-in account for administering the computer/domain                                         
+DefaultAccount       False                   A user account managed by the system.                                                          
+Guest                False                   Built-in account for guest access to the computer/domain                                       
+nonydemka             True                                                                                                                  
+WDAGUtilityAccount   False                   A user account managed and used by the system for Windows Defender Application Guard scenarios.
+
+
+
+== local groups that have members (Get-LocalGroup | Get-LocalGroupMember)
+Administrators                       DESKTOP-3CKTF0G\Administrator, DESKTOP-3CKTF0G\nonydemka
+Dept-finance                         DESKTOP-3CKTF0G\a.nurlanova
+Guests                               DESKTOP-3CKTF0G\Guest
+IIS_IUSRS                            NT AUTHORITY\IUSR
+System Managed Accounts Group        DESKTOP-3CKTF0G\DefaultAccount
+Users                                DESKTOP-3CKTF0G\a.nurlanova, NT AUTHORITY\Authenticated Users, NT AUTHORITY\INTERACTIVE
+
+== icacls C:\Home, C:\Dept and what is under them
+C:\Home\a.nurlanova DESKTOP-3CKTF0G\a.nurlanova:(OI)(CI)(F)
+                    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                    BUILTIN\Administrators:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+C:\Dept\finance DESKTOP-3CKTF0G\Dept-finance:(OI)(CI)(M)
+                NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                BUILTIN\Administrators:(OI)(CI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+
+PS> Compare-Object (before) (after)   # here as a unified diff
+@@ -1,22 +1,32 @@
+ == Get-LocalUser
+ 
+-Name               Enabled FullName Description                                                                                    
+-----               ------- -------- -----------                                                                                    
+-Administrator        False          Built-in account for administering the computer/domain                                         
+-DefaultAccount       False          A user account managed by the system.                                                          
+-Guest                False          Built-in account for guest access to the computer/domain                                       
+-nonydemka             True                                                                                                         
+-WDAGUtilityAccount   False          A user account managed and used by the system for Windows Defender Application Guard scenarios.
++Name               Enabled FullName          Description                                                                                    
++----               ------- --------          -----------                                                                                    
++a.nurlanova           True Aigerim Nurlanova finance staff                                                                                  
++Administrator        False                   Built-in account for administering the computer/domain                                         
++DefaultAccount       False                   A user account managed by the system.                                                          
++Guest                False                   Built-in account for guest access to the computer/domain                                       
++nonydemka             True                                                                                                                  
++WDAGUtilityAccount   False                   A user account managed and used by the system for Windows Defender Application Guard scenarios.
+ 
+ 
+ 
+ == local groups that have members (Get-LocalGroup | Get-LocalGroupMember)
+ Administrators                       DESKTOP-3CKTF0G\Administrator, DESKTOP-3CKTF0G\nonydemka
++Dept-finance                         DESKTOP-3CKTF0G\a.nurlanova
+ Guests                               DESKTOP-3CKTF0G\Guest
+ IIS_IUSRS                            NT AUTHORITY\IUSR
+ System Managed Accounts Group        DESKTOP-3CKTF0G\DefaultAccount
+-Users                                NT AUTHORITY\Authenticated Users, NT AUTHORITY\INTERACTIVE
++Users                                DESKTOP-3CKTF0G\a.nurlanova, NT AUTHORITY\Authenticated Users, NT AUTHORITY\INTERACTIVE
+ 
+ == icacls C:\Home, C:\Dept and what is under them
+-C:\Home does not exist
+-C:\Dept does not exist
++C:\Home\a.nurlanova DESKTOP-3CKTF0G\a.nurlanova:(OI)(CI)(F)
++                    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
++                    BUILTIN\Administrators:(OI)(CI)(F)
++
++Successfully processed 1 files; Failed processing 0 files
++C:\Dept\finance DESKTOP-3CKTF0G\Dept-finance:(OI)(CI)(M)
++                NT AUTHORITY\SYSTEM:(OI)(CI)(F)
++                BUILTIN\Administrators:(OI)(CI)(F)
++
++Successfully processed 1 files; Failed processing 0 files
